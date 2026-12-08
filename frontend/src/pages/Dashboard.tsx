@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Users, UserPlus, RefreshCw, Layout } from 'lucide-react';
 import { usuarioService } from '../api/usuarioService';
 import type { Usuario } from '../types/usuario';
@@ -11,6 +12,7 @@ export const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     carregarUsuarios();
@@ -77,7 +79,7 @@ export const Dashboard = () => {
           )}
           {!loading && !error && (
             <UserTable users={users} onEdit={(user) => {
-              window.location.href = `/usuarios/editar/${user.id}`;
+              navigate(`/usuarios/editar/${user.id}`);
             }} onDelete={handleDelete} />
           )}
         </div>

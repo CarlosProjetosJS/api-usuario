@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecionando...</title>
+  </head>
+  <body>
+    <script type="text/javascript">
+      // Preserva o caminho original para o React Router restaurar após o redirect
+      const originalPath = window.location.pathname;
+      sessionStorage.setItem('spaRedirectTo', originalPath);
+      // Redireciona para o index.html da aplicação (respeita o base do Vite)
+      window.location.replace('/api-usuario/index.html');
+    </script>
+  </body>
+</html>
