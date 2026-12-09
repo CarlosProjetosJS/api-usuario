@@ -34,6 +34,8 @@ jobs:
       - name: Gerar build de produção
         run: npm run build
         working-directory: frontend
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       - name: Enviar artefato para o GitHub Pages
         uses: actions/upload-pages-artifact@v4

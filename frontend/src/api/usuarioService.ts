@@ -3,10 +3,21 @@ import type { Usuario, UsuarioFormData, UsuarioUpdateData } from '../types/usuar
 
 const BASE_URL = (import.meta as any).env.VITE_API_URL || '/api';
 
+// Gera um identificador de sessão único a cada carregamento completo da aplicação.
+// Esse identificador vive apenas na memória da execução atual e é descartado
+// ao recarregar a página (F5, Ctrl+R, botão de atualizar, fechar e reabrir).
+const SESSION_ID = (() => {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+})();
+
 const api: AxiosInstance = axios.create({
   baseURL: BASE_URL,
   headers: {
     'Content-Type': 'application/json',
+    'X-Session-ID': SESSION_ID,
   },
 });
 
@@ -16,7 +27,7 @@ const handleError = (error: any): never => {
   }
   if (error.response) {
     throw new Error(
-      error.response.data?.message || `Erro ${error.response.status}: ${error.response.statusText}`
+      error.response.data?.erro || error.response.data?.message || `Erro ${error.response.status}: ${error.response.statusText}`
     );
   }
   throw new Error('Ocorreu um erro inesperado.');
@@ -64,3 +75,5 @@ export const usuarioService = {
 };
 
 export default usuarioService;
+
+export { SESSION_ID };

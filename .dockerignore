@@ -1,0 +1,44 @@
+# Arquivos de build e saída
+target/
+*.jar
+
+# Git
+.git/
+.gitattributes
+.gitignore
+
+# GitHub
+.github/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+.sts4-cache
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Frontend (não necessário na imagem do backend)
+frontend/
+node_modules/
+dist/
+
+# Maven Wrapper (necessário para o build dentro do Docker - NÃO excluir)
+# mvnw
+# mvnw.cmd
+
+# Documentação
+HELP.md
+README.md
+
+# Arquivos locais e credenciais
+.env
+.env.*
+application-local.properties
